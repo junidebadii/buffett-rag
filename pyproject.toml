@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "buffett-rag"
+version = "0.1.0"
+description = "Minimal RAG over Buffett Partnership Letters with Streamlit"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "langchain>=0.2.0,<0.3.0",
+    "langchain-community>=0.2.0,<0.3.0", 
+    "langchain-openai>=0.1.0,<0.3.0",
+    "langchain-text-splitters>=0.2.0,<0.3.0",
+    "faiss-cpu",
+    "pypdf",
+    "tiktoken",
+    "python-dotenv",
+    "pydantic>=2",
+    "pydantic-settings",
+    "streamlit",
+    "requests",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+    "mypy",
+    "pre-commit",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["buffett_rag*"]
